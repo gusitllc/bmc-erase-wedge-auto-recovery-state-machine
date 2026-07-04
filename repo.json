@@ -1,0 +1,14 @@
+{
+  "name": "bmc-erase-wedge-auto-recovery-state-machine",
+  "description": "A fault-recovery state machine that detects a wedged out-of-band disk-erase subsystem, unsticks it by resetting the management controller, and closes the loop with dual-channel out-of-band sensing.",
+  "topics": [
+    "redfish",
+    "bmc",
+    "idrac",
+    "bare-metal",
+    "defensive-publication",
+    "fault-recovery"
+  ],
+  "visibility": "public",
+  "homepage": ""
+}

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you reference this defensive publication, please cite it as below."
+title: "BMC Erase-Wedge Auto-Recovery: Stale-SystemErase Detection and Unstick State Machine with Out-of-Band Completion Sensing"
+abstract: >-
+  This defensive publication discloses a computer-implemented fault-recovery state machine for automated bare-metal disk erasure over an out-of-band management channel (Redfish / a baseboard management controller such as Dell iDRAC). Every erase-trigger response is classified into one of three states — accepted, stale-wipe, or error. On the stale-wipe state (a persistent in-memory "wipe already running" flag left by an interrupted erase that rejects every subsequent trigger while no erase is actually running), a deterministic fixed-order recovery runs: force-clear the lifecycle-controller job queue, reset the management controller itself and block until it answers again (this drops the stale flag), eject virtual media so the forced pre-OS boot cannot detour into an installer, re-trigger the erase requiring an accepted classification, then force the host into the pre-OS erase environment. Completion is sensed out-of-band by polling host power state to all-off after a minimum-elapsed floor, with periodic base64-decoded framebuffer screenshot export as the only progress channel during firmware phases. A crypto-erase silent-no-op guard is encoded. Published as dated public prior art to bar patenting. Published 2026-07-03 to establish dated public prior art.
+type: report
+authors:
+  - family-names: "Assuncao"
+    given-names: "Gustavo"
+    affiliation: "Gus IT LLC (Florida, USA)"
+version: "1.0"
+date-released: "2026-07-03"
+license: AGPL-3.0-or-later
+keywords:
+  - out-of-band management
+  - Redfish
+  - baseboard management controller
+  - fault-recovery state machine
+  - automated disk erase
+  - iDRAC lifecycle controller
+  - bare-metal provisioning
+  - idempotent recovery
+repository-code: "https://github.com/gusitllc/bmc-erase-wedge-auto-recovery-state-machine"
